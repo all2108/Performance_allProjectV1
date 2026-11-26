@@ -1,7 +1,8 @@
-id=performance_allproject
+# module.prop
+id=Performance_AllProject
 name=Performance AllProject
-version=v2.0
-versionCode=200
+version=v6.0
+versionCode=600
 author=AllProject
-description=Advanced MediaTek & Android Performance Engine, Auto-Game Booster, Thermal Guard & KernelSU WebUI
-updateJson=https://raw.githubusercontent.com/all2108/Performance_allProjectV1/main/performance_update.json
+description=⚪ Standby • Cyber-Glass WebUI, Stock Snapshot Restore, Hysteresis Thermal Guard & Per-Game Preset.
+updateJson=https://raw.githubusercontent.com/AllProject/Performance_AllProject/main/performance_update.json

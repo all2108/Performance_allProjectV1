@@ -2,254 +2,215 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Performance_AllProject v2.0</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Performance AllProject v6.0</title>
+    <link rel="stylesheet" href="style.css?v=600">
 </head>
 <body>
-    <div class="glow-bg"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
 
-    <header>
-        <div class="logo">
-            <i class="fa-solid fa-microchip"></i>
+    <header class="glass-header">
+        <div class="brand">
+            <div class="logo-glass">
+                <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
             <div>
                 <h1>PERFORMANCE ALLPROJECT</h1>
-                <span class="badge">v2.0 • PRO ENGINE</span>
+                <span class="sub">v6.0 • CYBER-GLASS KERNEL TUNER</span>
             </div>
         </div>
-        <div class="status-indicator online" id="sys-status">
+        <div id="bridge-badge" class="glass-pill pending">
             <span class="dot"></span>
-            <span id="sys-status-text">ROOT ACTIVE</span>
+            <span id="bridge-txt">CHECKING...</span>
         </div>
     </header>
 
-    <nav class="nav-tabs">
-        <button class="tab-btn active" id="tab-dashboard-btn" onclick="switchTab('dashboard')">
-            <i class="fa-solid fa-gauge-high"></i> Dashboard
-        </button>
-        <button class="tab-btn" id="tab-games-btn" onclick="switchTab('games')">
-            <i class="fa-solid fa-gamepad"></i> Game List
-        </button>
-        <button class="tab-btn" id="tab-terminal-btn" onclick="switchTab('terminal')">
-            <i class="fa-solid fa-terminal"></i> Terminal
-        </button>
+    <div id="exec-alert" class="glass-alert hidden"></div>
+
+    <nav class="glass-tabs">
+        <button id="tabbtn-dash" class="tab-btn active" onclick="openTab('dash')">Dashboard</button>
+        <button id="tabbtn-games" class="tab-btn" onclick="openTab('games')">Game Preset</button>
+        <button id="tabbtn-compat" class="tab-btn" onclick="openTab('compat')">Hardware</button>
+        <button id="tabbtn-logs" class="tab-btn" onclick="openTab('logs')">Diagnostik</button>
     </nav>
 
-    <main class="container">
+    <main class="wrap">
         <!-- TAB 1: DASHBOARD -->
-        <div id="tab-dashboard" class="tab-content active">
-            <section class="card telemetry-card">
-                <div class="card-header-row">
-                    <h2><i class="fa-solid fa-heart-pulse"></i> LIVE HARDWARE TELEMETRY</h2>
-                    <button class="mini-action-btn" onclick="cleanRamNow()">
-                        <i class="fa-solid fa-broom"></i> Boost RAM
-                    </button>
+        <section id="pane-dash" class="pane active">
+            <div class="glass-card">
+                <div class="card-head">
+                    <h2>Live Telemetry & Automation Status</h2>
+                    <button class="btn-glass" onclick="restoreStock()">Pulihkan Stock</button>
                 </div>
-                <div class="telemetry-grid">
-                    <div class="telemetry-item">
-                        <i class="fa-solid fa-bolt-lightning"></i>
-                        <div>
-                            <span class="t-label">CPU Gov & Clock</span>
-                            <span class="t-value" id="telemetry-gov">Loading...</span>
-                        </div>
+                <div class="tele-grid">
+                    <div class="tele-box">
+                        <span>Profil Tersimpan</span>
+                        <strong id="t-saved">-</strong>
                     </div>
-                    <div class="telemetry-item">
-                        <i class="fa-solid fa-temperature-half"></i>
-                        <div>
-                            <span class="t-label">Temp & Battery</span>
-                            <span class="t-value" id="telemetry-temp">Loading...</span>
-                        </div>
+                    <div class="tele-box">
+                        <span>Profil Berjalan</span>
+                        <strong id="t-applied">-</strong>
                     </div>
-                    <div class="telemetry-item">
-                        <i class="fa-solid fa-memory"></i>
-                        <div>
-                            <span class="t-label">Available RAM</span>
-                            <span class="t-value" id="telemetry-ram">Loading...</span>
-                        </div>
+                    <div class="tele-box">
+                        <span>Foreground App</span>
+                        <strong id="t-fg">-</strong>
                     </div>
-                    <div class="telemetry-item">
-                        <i class="fa-solid fa-hard-drive"></i>
-                        <div>
-                            <span class="t-label">I/O Scheduler</span>
-                            <span class="t-value" id="telemetry-io">Loading...</span>
-                        </div>
+                    <div class="tele-box">
+                        <span>Thermal Guard</span>
+                        <strong id="t-thermal">-</strong>
+                    </div>
+                    <div class="tele-box">
+                        <span>CPU Policy0 Gov</span>
+                        <strong id="t-gov">-</strong>
+                    </div>
+                    <div class="tele-box">
+                        <span>TCP & Baterai</span>
+                        <strong id="t-tcp">-</strong>
                     </div>
                 </div>
-            </section>
+            </div>
 
-            <section class="card">
-                <h2><i class="fa-solid fa-sliders"></i> PERFORMANCE PROFILE</h2>
-                <div class="mode-grid">
-                    <button class="mode-card" onclick="setMode('batterysaver')" id="mode-batterysaver">
-                        <i class="fa-solid fa-leaf"></i>
-                        <h3>EXTREME SAVER</h3>
-                        <p>Powersave + Doze Idle</p>
-                    </button>
-                    <button class="mode-card" onclick="setMode('balanced')" id="mode-balanced">
-                        <i class="fa-solid fa-scale-balanced"></i>
-                        <h3>BALANCED</h3>
-                        <p>Schedutil Daily Smooth</p>
-                    </button>
-                    <button class="mode-card active" onclick="setMode('performance')" id="mode-performance">
-                        <i class="fa-solid fa-bolt"></i>
-                        <h3>PERFORMANCE</h3>
-                        <p>Max Clocks & Low Latency</p>
-                    </button>
+            <div class="glass-card">
+                <div class="card-head">
+                    <h2>Profil Performa Utama</h2>
                 </div>
-            </section>
+                <div class="prof-row">
+                    <button id="prof-batterysaver" class="prof-btn" onclick="selectProfile('batterysaver')">Battery Saver</button>
+                    <button id="prof-balanced" class="prof-btn" onclick="selectProfile('balanced')">Balanced</button>
+                    <button id="prof-performance" class="prof-btn" onclick="selectProfile('performance')">Performance</button>
+                </div>
+                <p class="hint">Battery Saver tidak memaksa Deep Doze agar notifikasi pesan tetap masuk tepat waktu.</p>
+                <div class="doze-glass">
+                    <div>
+                        <strong>Deep Doze Sekali Jalan (Opsional)</strong>
+                        <p>Peringatan: Dapat menunda notifikasi chat hingga layar dinyalakan kembali.</p>
+                    </div>
+                    <button class="btn-amber" onclick="triggerDeepDoze()">Force Idle</button>
+                </div>
+            </div>
 
-            <section class="card">
-                <h2><i class="fa-solid fa-toggle-on"></i> KERNEL & SYSTEM TWEAKS</h2>
-                <div class="toggle-list">
-                    <div class="toggle-item">
-                        <div>
-                            <strong>CPU Governor & Clock Lock</strong>
-                            <p>Lock performance governor & raise min frequency</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-TOGGLE_CPU" checked onchange="toggleFeature('TOGGLE_CPU', this.checked)">
-                            <span class="slider"></span>
-                        </label>
+            <div class="glass-card">
+                <div class="card-head">
+                    <h2>Thermal Guard Hysteresis</h2>
+                </div>
+                <p class="hint">Ambang masuk dan pulih yang berbeda mencegah mode performa bolak-balik saat suhu naik-turun.</p>
+                <div class="hyst-grid">
+                    <div class="input-grp">
+                        <label>Suhu Masuk Throttle (°C)</label>
+                        <input type="number" id="in-trig" min="38" max="58" value="46">
                     </div>
-                    <div class="toggle-item">
-                        <div>
-                            <strong>MediaTek GED & GPU Mali Boost</strong>
-                            <p>Enable gx_game_mode, gx_boost_on & always_on policy</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-TOGGLE_GPU" checked onchange="toggleFeature('TOGGLE_GPU', this.checked)">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                    <div class="toggle-item">
-                        <div>
-                            <strong>MediaTek PPM Power Unlocker</strong>
-                            <p>Disable PWR_THRO & FORCE_LIMIT throttling policies</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-TOGGLE_PPM" checked onchange="toggleFeature('TOGGLE_PPM', this.checked)">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                    <div class="toggle-item">
-                        <div>
-                            <strong>Touch Sampling & Game Switch</strong>
-                            <p>Boost touchpanel polling rate for ultra-fast response</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-TOGGLE_TOUCH" checked onchange="toggleFeature('TOGGLE_TOUCH', this.checked)">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                    <div class="toggle-item">
-                        <div>
-                            <strong>TCP BBR & Gaming Ping Optimizer</strong>
-                            <p>Enable BBR congestion control & FastOpen</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-TOGGLE_TCP" checked onchange="toggleFeature('TOGGLE_TCP', this.checked)">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                    <div class="toggle-item">
-                        <div>
-                            <strong>RAM & Virtual Memory Optimizer</strong>
-                            <p>Tune swappiness, cache pressure & dirty ratios</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-TOGGLE_RAM" checked onchange="toggleFeature('TOGGLE_RAM', this.checked)">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                    <div class="toggle-item">
-                        <div>
-                            <strong>Uclamp & Game Turbo Priority</strong>
-                            <p>Boost top-app uclamp.min & latency_sensitive</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-TOGGLE_TURBO" checked onchange="toggleFeature('TOGGLE_TURBO', this.checked)">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                    <div class="toggle-item">
-                        <div>
-                            <strong>Refresh Rate Unlocker (Max Hz)</strong>
-                            <p>Force peak display Hz & SurfaceFlinger unsignaled latch</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-TOGGLE_FPS" checked onchange="toggleFeature('TOGGLE_FPS', this.checked)">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                    <div class="toggle-item">
-                        <div>
-                            <strong>I/O & Storage Read-Ahead Booster</strong>
-                            <p>Set optimal scheduler & 2048KB read-ahead buffer</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-TOGGLE_IO" checked onchange="toggleFeature('TOGGLE_IO', this.checked)">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                    <div class="toggle-item">
-                        <div>
-                            <strong>Auto-Game Daemon & Thermal Guard</strong>
-                            <p>Auto-boost games, live temp notif & 46°C cooldown guard</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-TOGGLE_DAEMON" checked onchange="toggleFeature('TOGGLE_DAEMON', this.checked)">
-                            <span class="slider"></span>
-                        </label>
+                    <div class="input-grp">
+                        <label>Suhu Pulih Normal (°C)</label>
+                        <input type="number" id="in-rec" min="35" max="55" value="42">
                     </div>
                 </div>
-            </section>
-        </div>
+                <button class="btn-cyan full" onclick="saveThermal()">Simpan Ambang Hysteresis</button>
+            </div>
 
-        <!-- TAB 2: AUTO-GAME WHITELIST MANAGER -->
-        <div id="tab-games" class="tab-content">
-            <section class="card">
-                <h2><i class="fa-solid fa-gamepad"></i> AUTO-GAME BOOST WHITELIST</h2>
-                <p class="section-desc">Paket game di bawah ini otomatis memicu mode Performance saat dibuka di layar utama.</p>
-                <form class="game-add-bar" onsubmit="addGamePackage(event)">
-                    <input type="text" id="new-game-pkg" placeholder="Contoh: com.miHoYo.GenshinImpact" autocomplete="off">
-                    <button type="submit"><i class="fa-solid fa-plus"></i> Tambah</button>
-                </form>
-                <div class="game-list-box" id="game-list-container">
-                    <div class="term-line info">Memuat daftar game...</div>
+            <div class="glass-card">
+                <div class="card-head">
+                    <h2>Kernel Tuning Modules (Auto-Snapshot)</h2>
                 </div>
-            </section>
-        </div>
+                <div class="sw-list">
+                    <div class="sw-row">
+                        <div>
+                            <strong>Auto Game, Bypass & Thermal Daemon</strong>
+                            <p>Jalankan preset per-game, pantau suhu hysteresis, dan aktifkan bypass charging saat game ≥80%.</p>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="cfg-AUTO_GAME_DAEMON" onchange="toggleCfg('AUTO_GAME_DAEMON', this.checked)"><span class="slider"></span></label>
+                    </div>
+                    <div class="sw-row">
+                        <div>
+                            <strong>Smart Bypass Charging (Game ≥ 80%)</strong>
+                            <p>Hentikan pengisian daya baterai saat bermain game dalam daftar preset untuk menekan panas.</p>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="cfg-BYPASS_CHARGING" onchange="toggleCfg('BYPASS_CHARGING', this.checked)"><span class="slider"></span></label>
+                    </div>
+                    <div class="sw-row">
+                        <div>
+                            <strong>CPU Governor & Frequency Scaling</strong>
+                            <p>Sesuaikan governor tiap policy CPU dan pulihkan otomatis ke snapshot asli saat OFF.</p>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="cfg-CPU_TWEAK" onchange="toggleCfg('CPU_TWEAK', this.checked)"><span class="slider"></span></label>
+                    </div>
+                    <div class="sw-row">
+                        <div>
+                            <strong>I/O Read-Ahead & TCP Congestion</strong>
+                            <p>Optimasi antrean blok penyimpanan dan algoritma jaringan BBR/Cubic.</p>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="cfg-IO_TCP_TWEAK" onchange="toggleCfg('IO_TCP_TWEAK', this.checked)"><span class="slider"></span></label>
+                    </div>
+                    <div class="sw-row">
+                        <div>
+                            <strong>Virtual Memory (Swappiness)</strong>
+                            <p>Atur agresivitas swap RAM sesuai beban profil tanpa mengubah nilai statis bawaan.</p>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="cfg-VM_TWEAK" onchange="toggleCfg('VM_TWEAK', this.checked)"><span class="slider"></span></label>
+                    </div>
+                    <div class="sw-row">
+                        <div>
+                            <strong>Touchscreen Game Sampling</strong>
+                            <p>Tingkatkan laju respons sentuhan layar pada mode Performance jika didukung kernel.</p>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="cfg-TOUCH_BOOST" onchange="toggleCfg('TOUCH_BOOST', this.checked)"><span class="slider"></span></label>
+                    </div>
+                    <div class="sw-row exp">
+                        <div>
+                            <strong>[Eksperimental] MediaTek PPM Boost (Default OFF)</strong>
+                            <p>Risiko tinggi: Hanya aktif di mode Performance. Proteksi termal perangkat tetap dipertahankan.</p>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="cfg-PPM_EXPERIMENTAL" onchange="toggleCfg('PPM_EXPERIMENTAL', this.checked)"><span class="slider"></span></label>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <!-- TAB 3: TERMINAL -->
-        <div id="tab-terminal" class="tab-content">
-            <section class="card">
-                <h2><i class="fa-solid fa-code"></i> KERNELSU ROOT TERMINAL</h2>
-                <div class="terminal-quick-bar">
-                    <button onclick="runQuickCmd('cat /data/local/tmp/perf_allproject.log')">Check Log</button>
-                    <button onclick="runQuickCmd('cat /proc/ppm/policy_status')">PPM Status</button>
-                    <button onclick="runQuickCmd('cat /dev/cpuctl/top-app/cpu.uclamp.min')">Uclamp</button>
-                    <button onclick="runQuickCmd('ps -ef | grep daemon.sh')">Daemon PID</button>
-                    <button onclick="clearTerminal()">Clear</button>
+        <!-- TAB 2: GAME PRESET -->
+        <section id="pane-games" class="pane">
+            <div class="glass-card">
+                <div class="card-head">
+                    <h2>Preset Profil & Refresh Rate Per-Game</h2>
                 </div>
-                <div class="terminal-box" id="terminal-output">
-                    <div class="term-line info">Performance_AllProject Root Console v2.0</div>
-                    <div class="term-line info">Async KernelSU Bridge Connected...</div>
+                <p class="hint">Atur profil khusus & batas Hz tiap aplikasi. Otomatis kembali ke normal saat keluar game.</p>
+                <input type="text" id="game-search" class="glass-input" placeholder="Cari paket game (mobilelegends, freefire, pubg, genshin)..." oninput="renderGames()">
+                <div id="game-list" class="scroll-list">
+                    <div class="empty">Memuat daftar aplikasi...</div>
                 </div>
-                <form class="terminal-input-bar" onsubmit="handleTerminalSubmit(event)">
-                    <span>#</span>
-                    <input type="text" id="terminal-input" placeholder="Ketik perintah root shell..." autocomplete="off">
-                    <button type="submit"><i class="fa-solid fa-paper-plane"></i> Exec</button>
-                </form>
-            </section>
-        </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: HARDWARE COMPATIBILITY -->
+        <section id="pane-compat" class="pane">
+            <div class="glass-card">
+                <div class="card-head">
+                    <h2>Deteksi Node Kernel & Hardware</h2>
+                    <button class="btn-glass" onclick="loadCompat()">Pindai Ulang</button>
+                </div>
+                <p class="hint">Fitur yang tidak memiliki node kernel tulis-baca (writable) dinonaktifkan otomatis demi keamanan.</p>
+                <div id="compat-list" class="compat-grid"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: DIAGNOSTICS -->
+        <section id="pane-logs" class="pane">
+            <div class="glass-card">
+                <div class="card-head">
+                    <h2>Riwayat Eksekusi & Diagnostik</h2>
+                    <button class="btn-cyan" onclick="exportDiagnostic()">Ekspor Laporan</button>
+                </div>
+                <div class="filter-bar">
+                    <button id="lflt-ALL" class="chip active" onclick="setLogFilter('ALL')">Semua</button>
+                    <button id="lflt-OK" class="chip" onclick="setLogFilter('OK')">Berhasil</button>
+                    <button id="lflt-ERR" class="chip" onclick="setLogFilter('ERR')">Gagal / Warn</button>
+                    <button class="btn-glass" onclick="clearLogs()">Hapus</button>
+                </div>
+                <div id="log-box" class="glass-terminal">Memuat catatan eksekusi...</div>
+            </div>
+        </section>
     </main>
 
-    <div id="toast" class="toast-notification">
-        <i class="fa-solid fa-circle-check" id="toast-icon"></i>
-        <span id="toast-message">Berhasil!</span>
-    </div>
-
-    <script src="script.js"></script>
+    <div id="toast" class="glass-toast">Siap</div>
+    <script src="script.js?v=600"></script>
 </body>
 </html>

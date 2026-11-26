@@ -1,6 +1,6 @@
 {
-  "version": "v2.0",
-  "versionCode": 200,
-  "zipUrl": "https://github.com/all2108/Performance_allProjectV1/releases/download/v2.0/Performance_AllProject_v2.0.zip",
-  "changelog": "https://raw.githubusercontent.com/all2108/Performance_allProjectV1/main/changelog.txt"
+  "version": "v6.0",
+  "versionCode": 600,
+  "zipUrl": "https://github.com/AllProject/Performance_AllProject/releases/latest/download/Performance_AllProject_v6.0.zip",
+  "changelog": "https://raw.githubusercontent.com/AllProject/Performance_AllProject/main/CHANGELOG.md"
 }
